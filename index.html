@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЦОММПОЛЬЕ - Coming Soon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Подключаем красивые шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700;800;900&family=Marcellus&family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 50%, #DC143C 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Эффект частиц для фона */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        /* Шапка с названием */
+        header {
+            width: 100%;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo {
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 0.7),
+                0 0 30px rgba(255, 255, 255, 0.5),
+                0 0 45px rgba(255, 255, 255, 0.3),
+                0 5px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .logo-subtitle {
+            font-family: 'Marcellus', serif;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            margin-top: 15px;
+            font-weight: 300;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+        }
+        
+        /* Основная часть с рулеткой */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 40px 0;
+        }
+        
+        .roulette-container {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Рулетка с эффектом размытия */
+        .roulette {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                #8B0000 0deg 30deg,
+                #FFFFFF 30deg 60deg,
+                #8B0000 60deg 90deg,
+                #FFFFFF 90deg 120deg,
+                #8B0000 120deg 150deg,
+                #FFFFFF 150deg 180deg,
+                #8B0000 180deg 210deg,
+                #FFFFFF 210deg 240deg,
+                #8B0000 240deg 270deg,
+                #FFFFFF 270deg 300deg,
+                #8B0000 300deg 330deg,
+                #FFFFFF 330deg 360deg
+            );
+            
+            /* Эффект размытия */
+            filter: blur(10px);
+            
+            /* Анимация вращения */
+            animation: spin 20s linear infinite;
+            
+            position: absolute;
+            box-shadow: 
+                0 0 40px rgba(255, 255, 255, 0.3),
+                0 0 80px rgba(139, 0, 0, 0.5),
+                inset 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Центральный круг с надписью - неподвижный */
+        .center-text {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            border-radius: 50%;
+            background: #8B0000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid #fff;
+            box-shadow: 
+                inset 0 0 30px rgba(0, 0, 0, 0.7),
+                0 0 30px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            padding: 20px;
+        }
+        
+        /* Надпись Coming Soon */
+        .coming-soon {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 
+                0 0 15px rgba(255, 255, 255, 0.8),
+                0 0 30px rgba(255, 255, 255, 0.6),
+                0 0 45px rgba(255, 255, 255, 0.4);
+            line-height: 1.2;
+        }
+        
+        .coming-subtitle {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            margin-top: 10px;
+            font-weight: 300;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Декоративные элементы вокруг рулетки - вращаются вместе с рулеткой */
+        .decorations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .decoration {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 2.5rem;
+            transform-origin: center;
+            font-family: 'Cinzel', serif;
+        }
+        
+        /* Стили для текста под рулеткой */
+        .description {
+            max-width: 600px;
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .description h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .description p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.95);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Подвал */
+        footer {
+            width: 100%;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .social-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.6rem;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .social-links a:hover {
+            color: #fff;
+            transform: translateY(-5px);
+            text-shadow: 0 5px 15px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Анимация вращения рулетки */
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Эффект свечения для текста */
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 15px rgba(255, 255, 255, 0.7),
+                    0 0 30px rgba(255, 255, 255, 0.5),
+                    0 0 45px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                text-shadow: 
+                    0 0 20px rgba(255, 255, 255, 0.8),
+                    0 0 40px rgba(255, 255, 255, 0.6),
+                    0 0 60px rgba(255, 255, 255, 0.4);
+            }
+        }
+        
+        .logo {
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        .coming-soon {
+            animation: glow 4s ease-in-out infinite;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .logo {
+                font-size: 4rem;
+                letter-spacing: 8px;
+            }
+            
+            .coming-soon {
+                font-size: 2.5rem;
+                letter-spacing: 6px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3rem;
+                letter-spacing: 6px;
+            }
+            
+            .logo-subtitle {
+                font-size: 1.2rem;
+                letter-spacing: 3px;
+            }
+            
+            .roulette-container {
+                width: 350px;
+                height: 350px;
+            }
+            
+            .coming-soon {
+                font-size: 1.8rem;
+                letter-spacing: 4px;
+            }
+            
+            .coming-subtitle {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+            
+            .description {
+                max-width: 90%;
+                padding: 20px;
+            }
+            
+            .description h2 {
+                font-size: 1.8rem;
+            }
+            
+            .description p {
+                font-size: 1.1rem;
+            }
+            
+            .decoration {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2.2rem;
+                letter-spacing: 4px;
+            }
+            
+            .logo-subtitle {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+            
+            .roulette-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .coming-soon {
+                font-size: 1.4rem;
+                letter-spacing: 3px;
+            }
+            
+            .coming-subtitle {
+                font-size: 0.8rem;
+                letter-spacing: 1.5px;
+            }
+            
+            footer {
+                flex-direction: column;
+                gap: 20px;
+                font-size: 1rem;
+            }
+            
+            .decoration {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Эффект частиц на фоне -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">ЦОММПОЛЬЕ</h1>
+        </header>
+        
+        <main>
+            <div class="roulette-container">
+                <!-- Рулетка (вращается) -->
+                <div class="roulette">
+                    <!-- Декоративные элементы вокруг рулетки (вращаются вместе с рулеткой) -->
+                    <div class="decorations" id="decorations"></div>
+                </div>
+                
+                <!-- Центральный круг с надписью (неподвижный) -->
+                <div class="center-text">
+                    <div class="coming-soon">coming soon</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Создание частиц для фона
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Случайный размер
+                const size = Math.random() * 20 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Случайная позиция
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Случайная анимация
+                const duration = Math.random() * 20 + 10;
+                particle.style.animation = `float ${duration}s infinite ease-in-out`;
+                
+                particlesContainer.appendChild(particle);
+            }
+            
+            // Добавляем стили анимации для частиц
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes float {
+                    0%, 100% {
+                        transform: translate(0, 0) rotate(0deg);
+                    }
+                    25% {
+                        transform: translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px) rotate(90deg);
+                    }
+                    50% {
+                        transform: translate(${Math.random() * 30 - 15}px, ${Math.random() * 30 - 15}px) rotate(180deg);
+                    }
+                    75% {
+                        transform: translate(${Math.random() * 20 - 10}px, ${Math.random() * 20 - 10}px) rotate(270deg);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Создание декоративных элементов вокруг рулетки
+        function createDecorations() {
+            const decorationsContainer = document.getElementById('decorations');
+            const decorationCount = 12;
+            
+            // Символы для декора
+            const symbols = [''];
+            
+            for (let i = 0; i < decorationCount; i++) {
+                const decoration = document.createElement('div');
+                decoration.classList.add('decoration');
+                decoration.innerHTML = symbols[i % symbols.length];
+                
+                // Располагаем элементы по кругу
+                const angle = (i * 360) / decorationCount;
+                const radius = 220;
+                
+                const x = radius * Math.cos(angle * Math.PI / 180);
+                const y = radius * Math.sin(angle * Math.PI / 180);
+                
+                decoration.style.left = `calc(50% + ${x}px)`;
+                decoration.style.top = `calc(50% + ${y}px)`;
+                decoration.style.transform = `translate(-50%, -50%) rotate(${angle + 90}deg)`;
+                
+                decorationsContainer.appendChild(decoration);
+            }
+        }
+        
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            createDecorations();
+        });
+    </script>
+</body>
+</html>
