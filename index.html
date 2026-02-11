@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ЦОММПОЛЬЕ · Галерея лотов</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Шрифты -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&family=Cinzel:wght@400;500;600;700;800;900&family=Marcellus&family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
             font-family: 'Cormorant Garamond', serif;
         }
 
-        /* Частицы — приглушённое мерцание */
+
         .particles {
             position: absolute;
             top: 0;
@@ -101,7 +101,7 @@
             background: linear-gradient(90deg, transparent, rgba(255, 215, 140, 0.7), rgba(255, 235, 200, 0.9), rgba(255, 215, 140, 0.7), transparent);
         }
 
-        /* ---- КАРУСЕЛЬ С ПЛАВНЫМ ПЕРЕХОДОМ ---- */
+
         main {
             flex: 1;
             display: flex;
@@ -123,7 +123,6 @@
             position: relative;
         }
 
-        /* ----- СТРЕЛКИ ----- */
         .carousel-arrow {
             background: rgba(255, 240, 220, 0.12);
             border: 1.5px solid rgba(255, 235, 200, 0.4);
@@ -158,7 +157,6 @@
             box-shadow: 0 0 18px rgba(255, 210, 150, 0.4);
         }
 
-        /* ----- БОКОВЫЕ РАЗМЫТЫЕ БЛОКИ ----- */
         .carousel-blurred {
             width: 260px;
             flex-shrink: 0;
@@ -212,7 +210,7 @@
             text-overflow: ellipsis;
         }
 
-        /* ----- ЦЕНТРАЛЬНЫЙ СЛАЙД (с анимацией fade) ----- */
+
         .carousel-wrapper {
             flex: 0 1 580px;
             background: rgba(20, 8, 8, 0.25);
@@ -235,7 +233,6 @@
             opacity: 0;
         }
 
-        /* ---------- РАМКА КАРТИНЫ (со знаком вопроса, смещённым вниз) ---------- */
         .art-frame {
             position: relative;
             width: 100%;
@@ -256,7 +253,7 @@
             background-size: 60px 60px, 70px 70px, 50px 50px, 50px 50px;
             background-position: top left, bottom right, bottom left, top right;
             
-            /* Центрирование содержимого и смещение знака вопроса вниз */
+
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -283,7 +280,7 @@
             transform: rotate(165deg);
         }
 
-        /* Знак вопроса — смещён ниже */
+
         .question-mark {
             font-size: 14rem;
             font-weight: 900;
@@ -291,7 +288,7 @@
             color: rgba(255, 250, 220, 0.45);
             text-shadow: 0 0 40px rgba(80, 30, 10, 0.6);
             filter: blur(14px);
-            transform: scale(1.1) translateY(30px); /* смещение вниз */
+            transform: scale(1.1) translateY(30px); 
             line-height: 1;
             user-select: none;
             opacity: 0.85;
@@ -303,7 +300,7 @@
             transform: scale(1.1) translateY(30px);
         }
 
-        /* ---------- НЕЖНОЕ ОПИСАНИЕ ---------- */
+
         .lot-description {
             background: rgba(255, 245, 235, 0.15);
             backdrop-filter: blur(16px) saturate(150%);
@@ -372,7 +369,7 @@
             padding-top: 16px;
         }
 
-        /* ---------- СУПЕРЛОТ: ТРИ КАРТИНЫ С РАЗМЫТИЕМ ---------- */
+
         .superlot-section {
             display: flex;
             flex-direction: column;
@@ -392,7 +389,7 @@
             flex-wrap: wrap;
         }
 
-        /* Общий стиль рамки в суперлоте */
+
         .frame-item {
             flex: 0 1 320px;
             display: flex;
@@ -401,7 +398,6 @@
             transition: all 0.4s ease;
         }
 
-        /* Центральная рамка — чёткая, полный размер */
         .frame-item.active {
             flex-basis: 380px;
         }
@@ -417,7 +413,7 @@
             text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
         }
 
-        /* Боковые рамки — размытые, уменьшенные */
+
         .frame-item.blurred {
             flex-basis: 260px;
             filter: blur(2.5px);
@@ -435,8 +431,7 @@
             opacity: 0.6;
             transform: scale(1.1) translateY(20px);
         }
-
-        /* ---------- СУПЕРЛОТ (надпись) ---------- */
+        
         .superlot-title {
             font-family: 'Cinzel', serif;
             font-size: 5rem;
@@ -462,7 +457,6 @@
             50% { text-shadow: 0 0 40px rgba(255, 230, 0, 0.9), 0 0 70px rgba(255, 210, 0, 0.6), 0 0 110px rgba(220, 120, 60, 0.5), 0 10px 40px rgba(0,0,0,0.7); }
         }
 
-        /* ---------- ПОДВАЛ ---------- */
         footer {
             width: 100%;
             padding: 28px 0;
@@ -574,17 +568,16 @@
     </style>
 </head>
 <body>
-    <!-- Фоновые частицы -->
     <div class="particles" id="particles"></div>
 
     <div class="container">
         <header>
-            <h1 class="logo">Отель ГрандЦоммполье</h1>
+            <h1 class="logo">Отель Гранд Цоммполье</h1>
         </header>
 
         <main>
 
-            <!-- КАРУСЕЛЬ С ПЛАВНЫМ FADE -->
+      
             <div class="carousel-container">
                 <!-- Стрелка влево -->
                 <button class="carousel-arrow left" id="prevSlide">
@@ -594,7 +587,7 @@
                 <!-- Левый размытый блок -->
                 <div class="carousel-blurred left-blur" id="blurredLeft"></div>
 
-                <!-- Центральный слайд (с анимацией) -->
+      
                 <div class="carousel-wrapper">
                     <div class="carousel-slide" id="carouselSlide"></div>
                 </div>
@@ -609,7 +602,7 @@
             </div>
                 <div class="superlot-title">Суперлот</div>
 
-            <!-- ========== СУПЕРЛОТ: ТРИ КАРТИНЫ ========== -->
+            <!-- ========== СУПЕРЛОТ========== -->
             <div class="superlot-section">
                 <div class="frames-row">
                     <!-- Левая рамка (размытая) -->
@@ -638,7 +631,7 @@
     </div>
 
     <script>
-        // ---- Частицы фона ----
+
         function createParticles() {
             const particlesContainer = document.getElementById('particles');
             if (!particlesContainer) return;
@@ -673,7 +666,7 @@
             }
         }
 
-        // ---- ДАННЫЕ ВОСЬМИ ЛОТОВ ----
+        // ---- ДАННЫЕ ЛОТОВ ----
         const slidesData = [
             {
                 number: "Лот №1",
@@ -722,24 +715,90 @@
                 title: "«Останки экспедиции»",
                 status: "Больше не вывезут",
                 description: "То, что осталось от долгой дороги. Он не продавался в интернете. Его нельзя было заказать с доставкой. Теперь он у вас. И вы даже не знали, что ждали его всю жизнь."
-            }
+            },
+            {
+                number: "Лот №9",
+                title: "«Цифровой пропуск»",
+                status: "Индивидуальный код",
+                description: "Виртуальный ключ. После активации вы окажетесь там, где разговаривают шепотом, но публикуют громко."
+            },            {
+                number: "Лот №10",
+                title: "«Синдром нераспакованного счастья»",
+                status: "Тяжелый, хрупкий",
+                description: "При встряхивании издает глухой звук. По ощущениям — внутри что-то есть. Много чего-то. Мы не помним, что именно упаковывали. Мы помним, что процесс доставил удовольствие."
+            },            {
+                number: "Лот №11",
+                title: "«Серебряная капсула времени»",
+                status: "Записано вживую",
+                description: "Круглый носитель информации. Не цифра, не пленка, не стриминг. На нем зафиксированы частоты, которые вызывают у людей воспоминания, даже если они этого не просили."
+            },            {
+                number: "Лот №12",
+                title: "«Двойная изоляция»",
+                status: "Почти антиквариат",
+                description: "Вы надеваете это на конечности, и мир перестает быть таким холодным. Вы сжимаете пальцы, и кто-то, живший до вас, сжимает их в ответ. Или это просто ветер. Но ветер так не греет."
+            },            {
+                number: "Лот №13",
+                title: "«Твоя фантазия наяву»",
+                status: "Индивидуальный заказ",
+                description: "Вы получаете право вмешаться в судьбу безымянного предмета. Но есть нюанс. Вы должны точно знать, чего хотите. Потому что, когда процесс запущен, обратного пути нет."
+            },            {
+                number: "Лот №14",
+                title: "«Ящик с сушеной Африкой»",
+                status: "Пересек границу тайно",
+                description: "Внутри будет жарко. Внутри будет пыльно. Внутри будут листья, но не простые. Внутри будет Африка. Добро пожаловать."
+            },            {
+                number: "Лот №15",
+                title: " «Подарок из страны карнавала»",
+                status: "Пока еще не пересек границу",
+                description: "Коробка, которая дышит. Вскрывать осторожно. При вскрытии возможен эффект присутствия. Головокружение. Лёгкая тоска по месту, где вы никогда не были."
+            },            {
+                number: "Лот №16",
+                title: "«Холст из души автора»",
+                status: "Эмоциональный след",
+                description: "Это не портрет, не пейзаж, не натюрморт. Это — след. След чьего-то настроения, которое случилось однажды вечером, когда за окном шёл дождь, а в голове звучала неправильная музыка. Краски разлетелись."
+            },            {
+                number: "Лот №17",
+                title: "«Анатомия второго слоя»",
+                status: "Посадка оверсайз",
+                description: "Это объятия, которые вы можете надеть на себя самостоятельно, без предупреждения и согласия второй стороны. Носите. Не снимайте. Это теперь ваша вторая кожа."
+            },            {
+                number: "Лот №18",
+                title: " «Ключ от цифрового города»",
+                status: "Полномочия без границ",
+                description: "Вы получаете доступ к пульту управления реальностью. Не всей — только её небольшого, но очень шумного сегмента. Готовы? Срок полномочий ограничен."
+            },            {
+                number: "Лот №19",
+                title: "«Остаток из русской сказки»",
+                status: "Вещь времени",
+                description: "Символизирует что-то из детства: то ли персонажа мультфильма, то ли героя книги, которую читали на ночь Говорят, если его поставить на самое видное место и трижды повернуть головой к окну, он принесёт удачу. Или не принесёт."
+            },            {
+                number: "Лот №20",
+                title: "«Невидимый пропуск в мир обновок»",
+                status: " Абстрактная ценность",
+                description: "Когда вы решите им воспользоваться, произойдёт магия. Цифры на экране изменятся. Вы почувствуете себя хитрым, ловким, почти неуязвимым."
+            },            {
+                number: "Лот №21",
+                title: "«Вторая кожа по вашим чертежам»",
+                status: " Без права на примерку",
+                description: "Перед вами — пустой холст. Но это не холст. Это ткань, которая уже имеет форму. Сейчас она безлика. Она ждёт."
+            },
         ];
 
         let currentSlideIndex = 0;
-        let isAnimating = false;  // блокировка множественных кликов
+        let isAnimating = false;  
 
-        // Плавное обновление слайда с fade
+        
         function updateSlideContent(index) {
             const slideContainer = document.getElementById('carouselSlide');
             const blurredLeft = document.getElementById('blurredLeft');
             const blurredRight = document.getElementById('blurredRight');
             if (!slideContainer) return;
 
-            // Зацикливание индекса
+            
             if (index < 0) index = slidesData.length - 1;
             if (index >= slidesData.length) index = 0;
             
-            // Если уже анимируется — выходим
+          
             if (isAnimating) return;
             isAnimating = true;
 
@@ -749,11 +808,11 @@
             const prevSlide = slidesData[prevIndex];
             const nextSlide = slidesData[nextIndex];
 
-            // Сначала добавляем fade-out на центральный слайд
+          
             slideContainer.classList.add('fade-out');
 
             setTimeout(() => {
-                // Обновляем центральный контент
+          
                 const mainHtml = `
                     <div class="art-frame">
                         <div class="question-mark">?</div>
@@ -767,10 +826,10 @@
                 `;
                 slideContainer.innerHTML = mainHtml;
 
-                // Убираем класс fade-out — появление
+
                 slideContainer.classList.remove('fade-out');
 
-                // Обновляем боковые блоки (без анимации — они и так размыты)
+
                 if (blurredLeft) {
                     blurredLeft.innerHTML = `
                         <div class="art-frame">
